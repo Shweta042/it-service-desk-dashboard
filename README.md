@@ -36,7 +36,6 @@ The native report includes:
 | Folder or file | Contents |
 | --- | --- |
 | [README.md](README.md) | Project overview, metrics, insights and setup instructions. |
-| [OPEN_IN_POWER_BI.txt](OPEN_IN_POWER_BI.txt) | Short steps to open, refresh and save the report as `.pbix`. |
 | [data/](data/) | Canonical `Tickets_2025.csv` source data. |
 | [data/excel/](data/excel/) | `Tickets_2025.xlsx`, including the formatted ticket table and data dictionary. |
 | [python/](python/) | `analyze_tickets.py` for repeatable dataset validation and KPI summaries. |
