@@ -121,7 +121,7 @@ These observations describe the synthetic sample. They are not claims about a re
 ### Open the native Power BI report
 
 1. Extract the ZIP into a normal folder. Preserve all subfolders.
-2. Open [power-bi/IT_Service_Desk.pbip](power-bi/IT_Service_Desk.pbip) in a current Power BI Desktop installation for Windows.
+2. Open [power-bi/IT_Service_Desk.pbip](power-bi/IT_Service_Desk.pbix) in a current Power BI Desktop installation for Windows.
 3. Select **Home → Refresh** to load the embedded sample into the model. The package contains no prebuilt local data cache.
 4. Choose **View → Page view → Fit to page**.
 5. Use the month buttons and chart segments to explore the report. In Desktop editing mode, **Ctrl+click** activates the reset button.
