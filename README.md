@@ -42,7 +42,7 @@ The native report includes:
 | [python/](python/) | `analyze_tickets.py` for repeatable dataset validation and KPI summaries. |
 | [sql/](sql/) | SQL Server 2022 database, sample-data loading and analytical query scripts. |
 | [images/](images/) | Original dashboard layout reference. |
-| [power-bi/](power-bi/) | `IT_Service_Desk.pbip`, `IT_Service_Desk.Report/` and `IT_Service_Desk.SemanticModel/`. Keep these together. |
+| [power-bi/](power-bi/) | `IT_Service_Desk.pbix`, `IT_Service_Desk.Report/` and `IT_Service_Desk.SemanticModel/`. Keep these together. |
 | [docs/](docs/) | DAX definitions, SQL connection instructions, optional Power Query source and configuration manifest. |
 
 ## Dataset overview:
