@@ -1,0 +1,62 @@
+{
+  "default_mode": "Sample",
+  "sql_mode": "SQL Server 2022",
+  "parameters": {
+    "DataSourceMode": "Sample",
+    "SQLServerInstance": "localhost",
+    "SQLDatabaseName": "ITServiceDesk2025"
+  },
+  "sql_table": {
+    "schema": "dbo",
+    "item": "Tickets"
+  },
+  "credentials_embedded": false,
+  "change_source_without_advanced_editor": true,
+  "first_refresh_required": true,
+  "desktop_execution_verified": false,
+  "sql_connection_verified": false,
+  "source_columns": [
+    "Ticket ID",
+    "Created At",
+    "Closed At",
+    "Month",
+    "Month No",
+    "Status",
+    "Ticket Type",
+    "Category",
+    "Priority",
+    "SLA Target Hours",
+    "SLA Status",
+    "Feedback Score",
+    "Ever Reopened",
+    "Display Status",
+    "Ticket Source"
+  ],
+  "added_hidden_sort_columns": [
+    "Status Sort",
+    "Priority Sort",
+    "Category Sort",
+    "Source Sort",
+    "Type Sort",
+    "SLA Sort"
+  ],
+  "measures": [
+    "Total tickets",
+    "Closed tickets",
+    "Open tickets",
+    "New tickets",
+    "In progress",
+    "Reopened tickets",
+    "Incidents raised",
+    "Service requests",
+    "SLA breached",
+    "SLA not breached",
+    "Average feedback",
+    "Average feedback display",
+    "Feedback responses",
+    "Feedback responses label",
+    "SLA compliance %",
+    "Period label",
+    "Filter summary"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "name": "ServiceDeskNavy-20261202.json",
+  "dataColors": [
+    "#64D8B5",
+    "#7FA0FF",
+    "#F5C26B",
+    "#F08A80",
+    "#F0A66B",
+    "#5EA8FF",
+    "#D39BFF"
+  ],
+  "background": "#0F172A",
+  "foreground": "#EEF4FF",
+  "foregroundNeutralSecondary": "#A9BCD8",
+  "backgroundLight": "#2F446A",
+  "foregroundNeutralTertiary": "#8094B3",
+  "backgroundNeutral": "#1B2946",
+  "tableAccent": "#62D4CE",
+  "good": "#64D8B5",
+  "neutral": "#F5C26B",
+  "bad": "#F08A80",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#EEF4FF"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#EEF4FF"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 18,
+      "color": "#EEF4FF"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#EEF4FF"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1B2946"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2F446A"
+              }
+            },
+            "radius": 16,
+            "width": 1
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#EEF4FF"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 10,
+            "right": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

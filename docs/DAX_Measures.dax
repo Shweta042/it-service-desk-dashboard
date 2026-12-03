@@ -1,0 +1,83 @@
+// IT Service Desk 2025 — measure definitions for review and reuse
+// Each block is a model measure definition; this file is not one executable DAX query.
+// Count measures preserve intersecting chart filters with KEEPFILTERS.
+
+Total tickets =
+VAR SelectedMonths = VALUES('Month Selector'[Month No])
+VAR AllYear = CONTAINS(SelectedMonths, 'Month Selector'[Month No], 0)
+RETURN
+    COALESCE(
+        IF(
+            AllYear,
+            COUNTROWS(Tickets),
+            CALCULATE(COUNTROWS(Tickets), KEEPFILTERS(TREATAS(SelectedMonths, Tickets[Month No])))
+        ),
+        0
+    )
+
+Closed tickets =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Display Status] = "Closed"))
+
+Open tickets =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Display Status] = "Open"))
+
+New tickets =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Display Status] = "New"))
+
+In progress =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Display Status] = "In Progress"))
+
+Reopened tickets =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Ever Reopened] = "Yes"))
+
+Incidents raised =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Ticket Type] = "Incident"))
+
+Service requests =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[Ticket Type] = "Service request"))
+
+SLA breached =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[SLA Status] = "Breached"))
+
+SLA not breached =
+CALCULATE([Total tickets], KEEPFILTERS(Tickets[SLA Status] = "Not breached"))
+
+Average feedback =
+VAR SelectedMonths = VALUES('Month Selector'[Month No])
+VAR AllYear = CONTAINS(SelectedMonths, 'Month Selector'[Month No], 0)
+RETURN
+    IF(
+        AllYear,
+        AVERAGE(Tickets[Feedback Score]),
+        CALCULATE(AVERAGE(Tickets[Feedback Score]), KEEPFILTERS(TREATAS(SelectedMonths, Tickets[Month No])))
+    )
+
+Average feedback display =
+IF(ISBLANK([Average feedback]), "—", FORMAT([Average feedback], "0.00") & " / 5")
+
+Feedback responses =
+CALCULATE([Total tickets], KEEPFILTERS(NOT ISBLANK(Tickets[Feedback Score])))
+
+Feedback responses label =
+IF([Feedback responses] = 0, "No ratings", FORMAT([Feedback responses], "#,0") & " responses")
+
+SLA compliance % =
+DIVIDE([SLA not breached], [Total tickets])
+
+Period label =
+VAR SelectedMonths = VALUES('Month Selector'[Month No])
+VAR AllYear = CONTAINS(SelectedMonths, 'Month Selector'[Month No], 0)
+VAR SelectedLabel = SELECTEDVALUE('Month Selector'[Month])
+RETURN IF(AllYear, "JAN – DEC 2025", IF(NOT ISBLANK(SelectedLabel), UPPER(SelectedLabel) & " 2025", "SELECTED MONTHS · 2025"))
+
+Filter summary =
+VAR Labels = FILTER(UNION(
+    ROW("Label", IF(ISFILTERED(Tickets[Display Status]), "Status: " & IF(HASONEVALUE(Tickets[Display Status]), SELECTEDVALUE(Tickets[Display Status]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[Ticket Type]), "Type: " & IF(HASONEVALUE(Tickets[Ticket Type]), SELECTEDVALUE(Tickets[Ticket Type]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[Category]), "Category: " & IF(HASONEVALUE(Tickets[Category]), SELECTEDVALUE(Tickets[Category]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[Priority]), "Priority: " & IF(HASONEVALUE(Tickets[Priority]), SELECTEDVALUE(Tickets[Priority]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[SLA Status]), "SLA: " & IF(HASONEVALUE(Tickets[SLA Status]), SELECTEDVALUE(Tickets[SLA Status]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[Ticket Source]), "Source: " & IF(HASONEVALUE(Tickets[Ticket Source]), SELECTEDVALUE(Tickets[Ticket Source]), "multiple"), BLANK())),
+    ROW("Label", IF(ISFILTERED(Tickets[Feedback Score]), "Feedback: " & IF(HASONEVALUE(Tickets[Feedback Score]), FORMAT(SELECTEDVALUE(Tickets[Feedback Score]), "0") & " / 5", "multiple"), BLANK()))
+), NOT ISBLANK([Label]))
+RETURN IF(COUNTROWS(Labels) = 0, "", CONCATENATEX(Labels, [Label], " · "))

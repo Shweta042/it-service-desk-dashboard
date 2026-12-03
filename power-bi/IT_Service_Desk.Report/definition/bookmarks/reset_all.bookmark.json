@@ -1,0 +1,355 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "name": "reset_all",
+  "displayName": "Reset all filters",
+  "options": {
+    "targetVisualNames": [
+      "kpi_closed",
+      "report_subtitle",
+      "kpi_reopened",
+      "rating_chart",
+      "priority_chart",
+      "status_chart",
+      "kpi_progress",
+      "category_chart",
+      "type_chart",
+      "report_title",
+      "period_label",
+      "source_chart",
+      "kpi_new",
+      "sla_chart",
+      "interaction_hint",
+      "kpi_feedback",
+      "month_rail",
+      "kpi_incidents",
+      "year_heading",
+      "kpi_total",
+      "kpi_open",
+      "month_selector"
+    ],
+    "suppressData": false,
+    "suppressDisplay": true,
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": false
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "service_desk",
+    "filters": {
+      "byExpr": []
+    },
+    "sections": {
+      "service_desk": {
+        "filters": {
+          "byExpr": []
+        },
+        "visualContainers": {
+          "kpi_closed": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "report_subtitle": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_reopened": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "rating_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "rated_only",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "t",
+                        "Entity": "Tickets",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "t"
+                                      }
+                                    },
+                                    "Property": "Feedback Score"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tickets"
+                        }
+                      },
+                      "Property": "Feedback Score"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              ]
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "priority_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "status_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_progress": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "category_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "type_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "report_title": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "period_label": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "source_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_new": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "sla_chart": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "interaction_hint": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_feedback": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "month_rail": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_incidents": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "year_heading": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_total": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "kpi_open": {
+            "singleVisual": {},
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "month_selector": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "Month Selector",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "m"
+                                            }
+                                          },
+                                          "Property": "Month"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'All year'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
